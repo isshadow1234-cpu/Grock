@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxe Beauty Studio | Premium Salon &amp; Bridal Makeup in the Heart of the City</title>
+<meta name="description" content="Luxe Beauty Studio — premium bridal makeup, hair styling, facials, nail art and spa treatments. Certified experts, luxury products, personalised care.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --ivory:#faf6ef;
+  --ivory-2:#f3ecdf;
+  --black:#141110;
+  --black-soft:#211c1a;
+  --gold:#c9a24b;
+  --gold-light:#e8cd8a;
+  --rose:#b76e79;
+  --rose-deep:#8c4a56;
+  --white:#ffffff;
+  --ink:#3a332f;
+  --ff-display:'Playfair Display', serif;
+  --ff-body:'Poppins', sans-serif;
+  --radius:22px;
+  --shadow-lg:0 30px 70px -20px rgba(20,17,16,.35);
+  --shadow-sm:0 10px 30px -12px rgba(20,17,16,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--ff-body);
+  background:var(--ivory);
+  color:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+.container{max-width:1240px;margin:0 auto;padding:0 24px;}
+h1,h2,h3,h4{font-family:var(--ff-display);font-weight:600;letter-spacing:.2px;color:var(--black);}
+.eyebrow{
+  font-family:var(--ff-body);
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--rose-deep);
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+}
+.eyebrow::before{content:"";width:30px;height:1px;background:var(--gold);display:inline-block;}
+.section{padding:120px 0;position:relative;}
+@media(max-width:768px){.section{padding:80px 0;}}
+
+/* ===== Scroll reveal ===== */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.12s;}
+.reveal-delay-2{transition-delay:.24s;}
+.reveal-delay-3{transition-delay:.36s;}
+.reveal-delay-4{transition-delay:.48s;}
+
+/* ===== Loader ===== */
+#loader{
+  position:fixed;inset:0;z-index:9999;background:var(--black);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;
+  transition:opacity .8s ease, visibility .8s ease;
+}
+#loader.hide{opacity:0;visibility:hidden;}
+.loader-mark{
+  font-family:var(--ff-display);font-size:2.4rem;color:var(--gold-light);letter-spacing:6px;
+  position:relative;
+}
+.loader-ring{
+  width:56px;height:56px;border-radius:50%;
+  border:1.5px solid rgba(201,162,75,.25);
+  border-top-color:var(--gold);
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loader-sub{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.45);}
+
+/* ===== Nav ===== */
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:900;
+  padding:22px 0;transition:.45s cubic-bezier(.2,.7,.2,1);
+}
+header.scrolled{
+  padding:12px 0;
+  background:rgba(250,246,239,.78);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 8px 30px -14px rgba(20,17,16,.18);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.logo{
+  font-family:var(--ff-display);font-size:1.5rem;font-weight:700;color:var(--white);
+  letter-spacing:1px;transition:color .4s;display:flex;align-items:baseline;gap:8px;
+}
+.logo span{color:var(--gold-light);font-style:italic;font-weight:500;}
+header.scrolled .logo{color:var(--black);}
+header.scrolled .logo span{color:var(--rose-deep);}
+.nav-links{display:flex;gap:38px;align-items:center;}
+.nav-links a{
+  font-size:13.5px;text-transform:uppercase;letter-spacing:1.6px;font-weight:500;
+  color:rgba(255,255,255,.92);position:relative;padding:4px 0;transition:color .3s;
+}
+header.scrolled .nav-links a{color:var(--ink);}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--gold);
+  transition:width .35s ease;
+}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--rose) 0%,var(--rose-deep) 100%);
+  color:#fff;padding:11px 24px;border-radius:40px;font-size:13px;font-weight:600;
+  letter-spacing:.5px;box-shadow:0 10px 24px -10px rgba(140,74,86,.6);
+  transition:transform .35s, box-shadow .35s;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 16px 30px -10px rgba(140,74,86,.75);}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1000;}
+.burger span{width:26px;height:2px;background:var(--white);transition:.3s;}
+header.scrolled .burger span{background:var(--black);}
+
+@media(max-width:980px){
+  .nav-links{
+    position:fixed;top:0;right:0;height:100vh;width:78%;max-width:340px;
+    background:var(--black);flex-direction:column;justify-content:center;align-items:flex-start;
+    padding:60px 44px;gap:28px;transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .nav-links.open{transform:translateX(0);}
+  .nav-links a{color:var(--ivory)!important;font-size:16px;}
+  .nav-cta{margin-top:10px;}
+  .burger{display:flex;}
+}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  overflow:hidden;background:var(--black);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1920&q=80') center 30%/cover no-repeat;
+  transform:scale(1.08);
+  animation:heroZoom 16s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{from{transform:scale(1.08);}to{transform:scale(1.16);}}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(15,12,11,.55) 0%, rgba(15,12,11,.45) 40%, rgba(15,12,11,.85) 100%),
+             linear-gradient(100deg, rgba(15,12,11,.75) 10%, rgba(15,12,11,.2) 55%);
+}
+.hero-content{position:relative;z-index:3;color:#fff;max-width:720px;padding-top:90px;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:12px;color:var(--gold-light);
+  text-transform:uppercase;letter-spacing:5px;font-size:12px;font-weight:600;margin-bottom:26px;
+  opacity:0;animation:fadeUp 1s .2s ease forwards;
+}
+.hero-eyebrow::before{content:"";width:40px;height:1px;background:var(--gold);}
+.hero h1{
+  font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.08;color:#fff;font-weight:700;
+  margin-bottom:24px;opacity:0;animation:fadeUp 1s .4s ease forwards;
+}
+.hero h1 em{
+  font-style:italic;font-weight:500;
+  background:linear-gradient(120deg,var(--gold-light),var(--rose) 60%,var(--gold-light));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{
+  font-size:1.08rem;line-height:1.8;color:rgba(255,255,255,.82);max-width:520px;margin-bottom:44px;
+  opacity:0;animation:fadeUp 1s .6s ease forwards;font-weight:300;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+.hero-btns{display:flex;gap:18px;flex-wrap:wrap;opacity:0;animation:fadeUp 1s .8s ease forwards;}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:17px 34px;border-radius:50px;
+  font-size:14px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s, background .4s;border:none;
+}
+.btn-primary{
+  background:linear-gradient(135deg,#25D366,#1ebe58);color:#fff;
+  box-shadow:0 14px 30px -12px rgba(37,211,102,.55);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 36px -12px rgba(37,211,102,.7);}
+.btn-outline{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.55);color:#fff;
+  backdrop-filter:blur(6px);
+}
+.btn-outline:hover{background:rgba(255,255,255,.18);transform:translateY(-3px);}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--black);
+  box-shadow:0 14px 30px -12px rgba(201,162,75,.6);
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 20px 36px -12px rgba(201,162,75,.75);}
+
+.hero-scroll{
+  position:absolute;bottom:38px;left:50%;transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:10px;color:rgba(255,255,255,.7);
+  opacity:0;animation:fadeUp 1s 1.1s ease forwards;
+}
+.hero-scroll span{font-size:10.5px;letter-spacing:3px;text-transform:uppercase;}
+.mouse{width:24px;height:38px;border:1.5px solid rgba(255,255,255,.6);border-radius:14px;position:relative;}
+.mouse::before{
+  content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);
+  width:3px;height:8px;background:var(--gold-light);border-radius:3px;animation:mouseScroll 1.8s infinite;
+}
+@keyframes mouseScroll{0%{opacity:1;top:7px;}70%{opacity:0;top:20px;}100%{opacity:0;top:7px;}}
+
+.hero-frame{
+  position:absolute;right:6%;bottom:0;top:0;z-index:2;width:1px;
+  border-left:1px dashed rgba(255,255,255,.18);display:none;
+}
+@media(min-width:1200px){.hero-frame{display:block;}}
+
+/* ===== Marquee ribbon ===== */
+.ribbon{
+  background:var(--black);color:var(--gold-light);overflow:hidden;white-space:nowrap;
+  padding:16px 0;border-top:1px solid rgba(201,162,75,.25);border-bottom:1px solid rgba(201,162,75,.25);
+}
+.ribbon-track{display:inline-flex;gap:0;animation:marquee 32s linear infinite;}
+.ribbon-track span{
+  display:inline-flex;align-items:center;gap:16px;font-family:var(--ff-display);font-style:italic;
+  font-size:1.05rem;padding:0 30px;color:rgba(232,205,138,.9);
+}
+.ribbon-track span::after{content:"✦";color:var(--rose);font-style:normal;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ===== About ===== */
+.about{background:var(--ivory);}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:44px;}}
+.about-imgs{position:relative;height:520px;}
+.about-imgs img{
+  position:absolute;border-radius:var(--radius);object-fit:cover;box-shadow:var(--shadow-lg);
+}
+.about-img-1{width:76%;height:420px;top:0;left:0;z-index:2;}
+.about-img-2{width:56%;height:260px;bottom:0;right:0;z-index:3;border:8px solid var(--ivory);}
+.about-badge{
+  position:absolute;bottom:28px;left:0;z-index:4;background:var(--black);color:var(--gold-light);
+  padding:22px 26px;border-radius:18px;box-shadow:var(--shadow-lg);text-align:center;
+  border:1px solid rgba(201,162,75,.35);
+}
+.about-badge b{display:block;font-family:var(--ff-display);font-size:1.9rem;color:#fff;}
+.about-badge small{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-light);}
+@media(max-width:600px){.about-imgs{height:400px;}.about-img-1{height:320px;}.about-img-2{height:190px;}}
+
+.about-copy h2{font-size:clamp(2rem,4vw,2.9rem);margin:18px 0 22px;line-height:1.2;}
+.about-copy p{font-size:1.02rem;line-height:1.9;color:var(--ink);opacity:.9;margin-bottom:18px;font-weight:300;}
+.stat-row{display:flex;gap:0;margin-top:42px;border-top:1px solid rgba(20,17,16,.1);padding-top:32px;flex-wrap:wrap;}
+.stat{flex:1;min-width:140px;position:relative;padding-right:20px;}
+.stat h3{font-size:2.4rem;color:var(--rose-deep);margin-bottom:4px;font-weight:700;}
+.stat span{font-size:12px;letter-spacing:.5px;color:var(--ink);opacity:.75;text-transform:uppercase;font-weight:500;}
+
+/* ===== Section headers ===== */
+.sec-head{text-align:center;max-width:640px;margin:0 auto 66px;}
+.sec-head h2{font-size:clamp(2.1rem,4.2vw,3rem);margin:16px 0 18px;line-height:1.2;}
+.sec-head p{color:var(--ink);opacity:.75;font-size:1.02rem;line-height:1.8;font-weight:300;}
+.sec-head.light h2, .sec-head.light .eyebrow{color:var(--ivory);}
+.sec-head.light p{color:rgba(250,246,239,.7);}
+.sec-head.light .eyebrow{color:var(--gold-light);}
+
+/* ===== Services ===== */
+.services{background:var(--white);}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:32px;}
+.s-card{
+  background:var(--ivory);border-radius:var(--radius);overflow:hidden;position:relative;
+  box-shadow:var(--shadow-sm);transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s;
+}
+.s-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-lg);}
+.s-media{height:220px;overflow:hidden;position:relative;}
+.s-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1);}
+.s-card:hover .s-media img{transform:scale(1.1);}
+.s-price{
+  position:absolute;top:16px;right:16px;background:rgba(20,17,16,.75);backdrop-filter:blur(8px);
+  color:var(--gold-light);font-size:12.5px;font-weight:600;padding:7px 15px;border-radius:30px;
+  border:1px solid rgba(201,162,75,.4);
+}
+.s-body{padding:26px 24px 28px;}
+.s-body h3{font-size:1.28rem;margin-bottom:10px;}
+.s-body p{font-size:.92rem;color:var(--ink);opacity:.75;line-height:1.7;margin-bottom:20px;font-weight:300;}
+.s-book{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;color:var(--rose-deep);border-bottom:1px solid var(--rose-deep);padding-bottom:3px;
+  transition:gap .3s, color .3s;
+}
+.s-book:hover{gap:14px;color:var(--gold);border-color:var(--gold);}
+
+/* ===== Gallery ===== */
+.gallery{background:var(--black);}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+.g-item{
+  position:relative;border-radius:18px;overflow:hidden;height:300px;cursor:pointer;
+}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease, filter .6s ease;}
+.g-item:hover img{transform:scale(1.12);}
+.g-overlay{
+  position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,16,0) 40%,rgba(20,17,16,.9) 100%);
+  display:flex;align-items:flex-end;padding:20px;opacity:0;transition:opacity .5s ease;
+}
+.g-item:hover .g-overlay{opacity:1;}
+.g-overlay span{color:var(--gold-light);font-family:var(--ff-display);font-style:italic;font-size:1.1rem;}
+.g-tag{
+  position:absolute;top:16px;left:16px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);
+  color:#fff;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 13px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.25);
+}
+
+/* ===== Why choose us ===== */
+.why{background:var(--ivory-2);}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;}
+.w-card{
+  background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.6);border-radius:20px;padding:38px 30px;
+  box-shadow:var(--shadow-sm);transition:transform .45s, box-shadow .45s, background .45s;
+}
+.w-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);background:rgba(255,255,255,.8);}
+.w-icon{
+  width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;font-size:1.35rem;margin-bottom:22px;
+  box-shadow:0 12px 24px -10px rgba(140,74,86,.5);
+}
+.w-card h3{font-size:1.18rem;margin-bottom:10px;}
+.w-card p{font-size:.92rem;color:var(--ink);opacity:.75;line-height:1.7;font-weight:300;}
+
+/* ===== Testimonials ===== */
+.testi{background:var(--black);position:relative;overflow:hidden;}
+.testi::before{
+  content:"”";position:absolute;top:-40px;left:50%;transform:translateX(-50%);font-family:var(--ff-display);
+  font-size:22rem;color:rgba(201,162,75,.06);line-height:1;pointer-events:none;
+}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;position:relative;z-index:2;}
+.t-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(201,162,75,.18);backdrop-filter:blur(10px);
+  border-radius:20px;padding:36px 30px;transition:transform .45s, border-color .45s;
+}
+.t-card:hover{transform:translateY(-8px);border-color:rgba(201,162,75,.5);}
+.t-stars{color:var(--gold);font-size:.85rem;margin-bottom:18px;letter-spacing:3px;}
+.t-card p{color:rgba(250,246,239,.82);font-size:.98rem;line-height:1.85;font-weight:300;margin-bottom:26px;font-style:italic;}
+.t-person{display:flex;align-items:center;gap:14px;}
+.t-person img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);}
+.t-person h4{color:#fff;font-size:.98rem;font-family:var(--ff-body);font-weight:600;}
+.t-person span{color:var(--gold-light);font-size:.78rem;letter-spacing:.5px;}
+
+/* ===== Instagram ===== */
+.insta{background:var(--white);}
+.insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
+@media(max-width:900px){.insta-grid{grid-template-columns:repeat(3,1fr);}}
+.i-item{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:1/1;}
+.i-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.i-item:hover img{transform:scale(1.15);}
+.i-item::after{
+  content:"\f16d";font-family:"Font Awesome 6 Brands";position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;font-size:1.6rem;color:#fff;
+  background:linear-gradient(135deg,rgba(183,110,121,.55),rgba(201,162,75,.55));
+  opacity:0;transition:opacity .4s ease;
+}
+.i-item:hover::after{opacity:1;}
+.insta-cta{text-align:center;margin-top:46px;}
+.insta-handle{font-family:var(--ff-display);font-style:italic;font-size:1.2rem;color:var(--rose-deep);}
+
+/* ===== Pricing ===== */
+.pricing{background:var(--ivory);}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;align-items:stretch;}
+.p-card{
+  background:#fff;border-radius:26px;padding:44px 36px;box-shadow:var(--shadow-sm);position:relative;
+  border:1px solid rgba(20,17,16,.06);transition:transform .5s, box-shadow .5s;display:flex;flex-direction:column;
+}
+.p-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-lg);}
+.p-card.featured{
+  background:linear-gradient(160deg,var(--black) 0%,#2a221f 100%);color:#fff;transform:scale(1.04);
+  border:1px solid rgba(201,162,75,.4);
+}
+.p-card.featured:hover{transform:scale(1.04) translateY(-10px);}
+.p-badge{
+  position:absolute;top:-14px;right:32px;background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:var(--black);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:8px 18px;border-radius:20px;box-shadow:0 10px 20px -8px rgba(201,162,75,.6);
+}
+.p-name{font-family:var(--ff-display);font-size:1.5rem;margin-bottom:6px;}
+.p-card.featured .p-name{color:var(--gold-light);}
+.p-desc{font-size:.85rem;opacity:.7;margin-bottom:26px;font-weight:300;}
+.p-price{font-family:var(--ff-display);font-size:2.6rem;font-weight:700;margin-bottom:4px;}
+.p-price span{font-size:1rem;font-weight:400;opacity:.6;}
+.p-list{margin:28px 0 34px;flex:1;}
+.p-list li{
+  display:flex;align-items:center;gap:12px;font-size:.92rem;padding:10px 0;
+  border-bottom:1px dashed rgba(20,17,16,.1);font-weight:300;
+}
+.p-card.featured .p-list li{border-bottom:1px dashed rgba(255,255,255,.12);}
+.p-list li i{color:var(--rose-deep);}
+.p-card.featured .p-list li i{color:var(--gold-light);}
+.p-btn{
+  text-align:center;padding:16px;border-radius:14px;font-weight:600;font-size:13px;letter-spacing:1px;
+  text-transform:uppercase;border:1.5px solid var(--black);color:var(--black);transition:.4s;
+}
+.p-btn:hover{background:var(--black);color:#fff;}
+.p-card.featured .p-btn{
+  border:none;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--black);
+}
+.p-card.featured .p-btn:hover{filter:brightness(1.08);}
+
+/* ===== FAQ ===== */
+.faq{background:var(--ivory-2);}
+.faq-wrap{max-width:820px;margin:0 auto;}
+.faq-item{
+  background:#fff;border-radius:16px;margin-bottom:16px;overflow:hidden;box-shadow:var(--shadow-sm);
+  border:1px solid rgba(20,17,16,.05);
+}
+.faq-q{
+  display:flex;align-items:center;justify-content:space-between;padding:24px 28px;cursor:pointer;
+  font-family:var(--ff-display);font-size:1.05rem;color:var(--black);
+}
+.faq-q i{color:var(--rose-deep);transition:transform .4s;font-size:.95rem;}
+.faq-item.open .faq-q i{transform:rotate(135deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1);}
+.faq-a p{padding:0 28px 24px;font-size:.94rem;line-height:1.8;opacity:.75;font-weight:300;}
+.faq-item.open .faq-a{max-height:240px;}
+
+/* ===== Contact ===== */
+.contact{background:var(--black);color:#fff;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:40px;}}
+.c-info-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(201,162,75,.2);border-radius:22px;padding:40px;
+  backdrop-filter:blur(10px);
+}
+.c-row{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.08);}
+.c-row:last-child{border-bottom:none;}
+.c-row i{
+  width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem;
+}
+.c-row h4{font-size:.95rem;margin-bottom:4px;color:var(--gold-light);font-family:var(--ff-body);font-weight:600;}
+.c-row p{font-size:.9rem;color:rgba(255,255,255,.75);line-height:1.6;font-weight:300;}
+.c-whatsapp{
+  margin-top:26px;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,#25D366,#1ebe58);color:#fff;padding:16px;border-radius:14px;
+  font-weight:600;font-size:14px;letter-spacing:.5px;box-shadow:0 14px 28px -12px rgba(37,211,102,.5);
+  transition:transform .35s;
+}
+.c-whatsapp:hover{transform:translateY(-3px);}
+.map-wrap{border-radius:22px;overflow:hidden;height:100%;min-height:420px;border:1px solid rgba(201,162,75,.2);filter:grayscale(.3) contrast(1.05);}
+.map-wrap iframe{width:100%;height:100%;min-height:420px;border:0;}
+
+/* ===== Footer ===== */
+footer{background:#0f0c0b;color:rgba(255,255,255,.65);padding:70px 0 26px;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:50px;margin-bottom:50px;}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr;}}
+.foot-logo{font-family:var(--ff-display);font-size:1.6rem;color:#fff;margin-bottom:16px;}
+.foot-logo span{color:var(--gold-light);font-style:italic;}
+.foot-about p{font-size:.88rem;line-height:1.8;font-weight:300;margin-bottom:22px;color:rgba(255,255,255,.5);}
+.foot-social{display:flex;gap:12px;}
+.foot-social a{
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(201,162,75,.3);
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:.35s;color:var(--gold-light);
+}
+.foot-social a:hover{background:var(--gold);color:var(--black);border-color:var(--gold);transform:translateY(-4px);}
+footer h4{color:#fff;font-family:var(--ff-body);font-size:.95rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:22px;font-weight:600;}
+footer ul li{margin-bottom:13px;font-size:.88rem;font-weight:300;}
+footer ul li a{transition:color .3s,padding-left .3s;}
+footer ul li a:hover{color:var(--gold-light);padding-left:5px;}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.08);padding-top:26px;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;font-size:.8rem;color:rgba(255,255,255,.4);
+}
+.foot-bottom a{color:var(--gold-light);}
+
+/* ===== Floating WhatsApp ===== */
+.float-wa{
+  position:fixed;bottom:28px;right:28px;z-index:800;width:62px;height:62px;border-radius:50%;
+  background:linear-gradient(135deg,#25D366,#1ebe58);display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1.6rem;box-shadow:0 16px 34px -12px rgba(37,211,102,.65);
+  animation:pulse 2.4s infinite;
+}
+.float-wa::before{
+  content:"";position:absolute;inset:0;border-radius:50%;background:rgba(37,211,102,.5);
+  animation:pulseRing 2.4s infinite;z-index:-1;
+}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+@keyframes pulseRing{0%{transform:scale(1);opacity:.6;}100%{transform:scale(1.9);opacity:0;}}
+@media(max-width:600px){.float-wa{width:54px;height:54px;font-size:1.35rem;bottom:20px;right:20px;}}
+
+/* misc */
+.divider-gold{
+  width:70px;height:2px;background:linear-gradient(90deg,var(--gold),var(--rose));margin:0 auto;border-radius:2px;
+}
+::selection{background:var(--gold-light);color:var(--black);}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-mark">Luxe</div>
+  <div class="loader-ring"></div>
+  <div class="loader-sub">Beauty Studio</div>
+</div>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/919999999999?text=Hi%20Luxe%20Beauty%20Studio%2C%20I%27d%20like%20to%20book%20an%20appointment" class="float-wa" target="_blank" aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Header -->
+<header id="siteHeader">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">Luxe <span>Beauty Studio</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="https://wa.me/919999999999" class="nav-cta" target="_blank"><i class="fa-brands fa-whatsapp"></i> Book Now</a>
+    </nav>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-frame"></div>
+  <div class="container hero-content">
+    <div class="hero-eyebrow">✦ Premium Salon &amp; Bridal Studio</div>
+    <h1>Where Every Woman Becomes Her Most <em>Radiant</em> Self</h1>
+    <p>Step into a sanctuary of luxury beauty — expert stylists, bridal artistry, and rejuvenating spa rituals, crafted with premium products in an atmosphere designed purely for you.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment%20at%20Luxe%20Beauty%20Studio" target="_blank" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> Book on WhatsApp</a>
+      <a href="#services" class="btn btn-outline"><i class="fa-solid fa-sparkles"></i> View Services</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="mouse"></div></div>
+</section>
+
+<!-- Ribbon -->
+<div class="ribbon">
+  <div class="ribbon-track" id="ribbonTrack">
+    <span>Bridal Makeup</span><span>Hair Styling</span><span>Facials</span><span>Nail Art</span><span>Hair Spa</span><span>Waxing</span><span>Certified Experts</span>
+    <span>Bridal Makeup</span><span>Hair Styling</span><span>Facials</span><span>Nail Art</span><span>Hair Spa</span><span>Waxing</span><span>Certified Experts</span>
+  </div>
+</div>
+
+<!-- About -->
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div class="about-imgs reveal">
+      <img class="about-img-1" src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=900&q=80" alt="Elegant salon reception area">
+      <img class="about-img-2" src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=700&q=80" alt="Happy client at salon">
+      <div class="about-badge"><b>8+</b><small>Years of Excellence</small></div>
+    </div>
+    <div class="about-copy reveal reveal-delay-1">
+      <span class="eyebrow">Our Story</span>
+      <h2>A Boutique Studio Built On <em style="font-style:italic;color:var(--rose-deep);">Artistry &amp; Care</em></h2>
+      <p>Luxe Beauty Studio began as a single chair and a promise — that every client deserves to feel seen, celebrated and beautifully transformed. Today, we're a full-service luxury studio trusted by thousands, blending international techniques with a warm, personal touch.</p>
+      <p>From bridal mornings to weekly self-care rituals, our certified specialists use only premium, skin-safe products in a hygienic, elegant space designed for you to simply exhale and be pampered.</p>
+      <div class="stat-row">
+        <div class="stat"><h3>8+</h3><span>Years Experience</span></div>
+        <div class="stat"><h3>5000+</h3><span>Happy Clients</span></div>
+        <div class="stat"><h3>100%</h3><span>Certified Pros</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section services" id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What We Offer</span>
+      <h2>Signature Services, <em style="font-style:italic;color:var(--rose-deep);">Tailored for You</em></h2>
+      <div class="divider-gold" style="margin-bottom:14px;"></div>
+      <p>Every treatment is a ritual — performed by certified experts, using premium products, for results that speak for themselves.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="s-card reveal">
+        <div class="s-media"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80" alt="Bridal makeup artist at work"><span class="s-price">From ₹8,999</span></div>
+        <div class="s-body"><h3>Bridal Makeup</h3><p>HD &amp; airbrush bridal looks with trial sessions, draping and long-wear finish for your big day.</p><a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20book%20Bridal%20Makeup" class="s-book" target="_blank">Book Now <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="s-card reveal reveal-delay-1">
+        <div class="s-media"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=80" alt="Hair styling session"><span class="s-price">From ₹999</span></div>
+        <div class="s-body"><h3>Hair Styling</h3><p>Blow-dry, curls, updos and party-ready styles crafted by our senior stylists.</p><a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20book%20Hair%20Styling" class="s-book" target="_blank">Book Now <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="s-card reveal reveal-delay-2">
+        <div class="s-media"><img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&w=700&q=80" alt="Relaxing hair spa treatment"><span class="s-price">From ₹1,499</span></div>
+        <div class="s-body"><h3>Hair Spa</h3><p>Deep conditioning rituals that repair, nourish and restore shine to damaged hair.</p><a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20book%20Hair%20Spa" class="s-book" target="_blank">Book Now <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="s-card reveal reveal-delay-3">
+        <div class="s-media"><img src="https://images.unsplash.com/photo-1595959305811-c5d2b76a9de1?auto=format&fit=crop&w=700&q=80" alt="Hair coloring service"><span class="s-price">From ₹2,499</span></div>
+        <div class="s-body"><h3>Hair Coloring</h3><p>Global colour, balayage and highlights using ammonia-free premium formulas.</p><a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20book%20Hair%20Coloring" class="s-book" target="_blank">Book Now <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="s-card reveal">
+        <div class="s-media"><img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=700&q=80" alt="Facial treatment being performed"><span class="s-price">From ₹1,299</span></div>
+        <div class="s-body"><h3>Facial</h3><p>Brightening, anti-ageing and hydration facials personalised to your skin type.</p><a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20book%20a%20Facial" class="s-book" target="_blank">Book Now <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="s-card reveal reveal-delay-1">
+        <div class="s-media"><img src="https://images.unsplash.com/photo-1596178060810-72660fb62166?auto=format&fit=crop&w=700&q=80" alt="Cleanup skincare session"><span class="s-price">From ₹699</span></div>
+        <div class="s-body"><h3>Cleanup</h3><p>Deep-pore cleansing and exfoliation for instantly fresher, glowing skin.</p><a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20book%20a%20Cleanup" class="s-book" target="_blank">Book Now <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="s-card reveal reveal-delay-2">
+        <div class="s-media"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80" alt="Manicure nail treatment"><span class="s-price">From ₹599</span></div>
+        <div class="s-body"><h3>Manicure</h3><p>Nail shaping, cuticle care and hand massage finished with premium polish.</p><a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20book%20a%20Manicure" class="s-book" target="_blank">Book Now <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="s-card reveal reveal-delay-3">
+        <div class="s-media"><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=700&q=80" alt="Pedicure treatment"><span class="s-price">From ₹799</span></div>
+        <div class="s-body"><h3>Pedicure</h3><p>Relaxing foot soak, scrub and massage that leaves feet soft and refreshed.</p><a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20book%20a%20Pedicure" class="s-book" target="_blank">Book Now <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="s-card reveal">
+        <div class="s-media"><img src="https://images.unsplash.com/photo-1610992015762-45dca7fc3e73?auto=format&fit=crop&w=700&q=80" alt="Nail extensions and nail art"><span class="s-price">From ₹1,199</span></div>
+        <div class="s-body"><h3>Nail Extensions</h3><p>Gel, acrylic extensions and hand-painted nail art in trending designs.</p><a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20book%20Nail%20Extensions" class="s-book" target="_blank">Book Now <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+      <div class="s-card reveal reveal-delay-1">
+        <div class="s-media"><img src="https://images.unsplash.com/photo-1598440947619-2c35bc9430c0?auto=format&fit=crop&w=700&q=80" alt="Waxing beauty service"><span class="s-price">From ₹499</span></div>
+        <div class="s-body"><h3>Waxing</h3><p>Smooth, gentle full-body waxing using premium low-irritation wax.</p><a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20book%20Waxing" class="s-book" target="_blank">Book Now <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="section gallery" id="gallery">
+  <div class="container">
+    <div class="sec-head light reveal">
+      <span class="eyebrow">Transformations</span>
+      <h2>Before &amp; After <em style="font-style:italic;">Gallery</em></h2>
+      <div class="divider-gold" style="margin-bottom:14px;"></div>
+      <p>A glimpse of the artistry, glow and confidence we craft every single day.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item reveal"><span class="g-tag">Bridal</span><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80" alt="Bridal makeup transformation"><div class="g-overlay"><span>Bridal Glow</span></div></div>
+      <div class="g-item reveal reveal-delay-1"><span class="g-tag">Hair</span><img src="https://images.unsplash.com/photo-1522337560937-38bf6d92c6b2?auto=format&fit=crop&w=600&q=80" alt="Hair color transformation"><div class="g-overlay"><span>Balayage Finish</span></div></div>
+      <div class="g-item reveal reveal-delay-2"><span class="g-tag">Skin</span><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80" alt="Facial glow transformation"><div class="g-overlay"><span>Radiant Skin</span></div></div>
+      <div class="g-item reveal reveal-delay-3"><span class="g-tag">Nails</span><img src="https://images.unsplash.com/photo-1604902396830-aca29e19b067?auto=format&fit=crop&w=600&q=80" alt="Nail art transformation"><div class="g-overlay"><span>Nail Artistry</span></div></div>
+      <div class="g-item reveal"><span class="g-tag">Makeup</span><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80" alt="Party makeup transformation"><div class="g-overlay"><span>Evening Glam</span></div></div>
+      <div class="g-item reveal reveal-delay-1"><span class="g-tag">Spa</span><img src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=600&q=80" alt="Hair spa treatment result"><div class="g-overlay"><span>Silky Repair</span></div></div>
+      <div class="g-item reveal reveal-delay-2"><span class="g-tag">Bridal</span><img src="https://images.unsplash.com/photo-1595944344980-b98a3c72fdcb?auto=format&fit=crop&w=600&q=80" alt="Bridal hairstyle transformation"><div class="g-overlay"><span>Regal Updo</span></div></div>
+      <div class="g-item reveal reveal-delay-3"><span class="g-tag">Skin</span><img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=600&q=80" alt="Cleanup skin result"><div class="g-overlay"><span>Fresh Glow</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="section why" id="why">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The Luxe Difference</span>
+      <h2>Why Clients <em style="font-style:italic;color:var(--rose-deep);">Choose Us</em></h2>
+      <div class="divider-gold" style="margin-bottom:14px;"></div>
+    </div>
+    <div class="why-grid">
+      <div class="w-card reveal"><div class="w-icon"><i class="fa-solid fa-certificate"></i></div><h3>Certified Experts</h3><p>Every stylist and therapist is internationally trained and certified.</p></div>
+      <div class="w-card reveal reveal-delay-1"><div class="w-icon"><i class="fa-solid fa-gem"></i></div><h3>Premium Products</h3><p>We use only trusted, skin-safe luxury brands across every service.</p></div>
+      <div class="w-card reveal reveal-delay-2"><div class="w-icon"><i class="fa-solid fa-hand-sparkles"></i></div><h3>Hygienic Environment</h3><p>Sanitised tools and single-use consumables for total peace of mind.</p></div>
+      <div class="w-card reveal reveal-delay-3"><div class="w-icon"><i class="fa-solid fa-tags"></i></div><h3>Affordable Luxury</h3><p>Five-star experiences priced to be part of your regular self-care.</p></div>
+      <div class="w-card reveal"><div class="w-icon"><i class="fa-solid fa-heart"></i></div><h3>Personalised Care</h3><p>Every treatment plan is tailored to your skin, hair and preferences.</p></div>
+      <div class="w-card reveal reveal-delay-1"><div class="w-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3>Modern Equipment</h3><p>Latest-generation tools and techniques for safer, better results.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section testi" id="testimonials">
+  <div class="container">
+    <div class="sec-head light reveal">
+      <span class="eyebrow">Client Love</span>
+      <h2>What Our <em style="font-style:italic;">Clients Say</em></h2>
+      <div class="divider-gold" style="margin-bottom:14px;"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p>My bridal makeup was beyond perfect — it lasted the entire wedding and every photo looked flawless. The team made me feel like royalty.</p>
+        <div class="t-person"><img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?auto=format&fit=crop&w=100&q=80" alt="Client Priya S."><div><h4>Priya S.</h4><span>Bridal Makeup</span></div></div>
+      </div>
+      <div class="t-card reveal reveal-delay-1">
+        <div class="t-stars">★★★★★</div>
+        <p>The hair spa here is unmatched. My hair has never felt this soft and healthy. This is now my monthly ritual, no question.</p>
+        <div class="t-person"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Client Anjali R."><div><h4>Anjali R.</h4><span>Hair Spa</span></div></div>
+      </div>
+      <div class="t-card reveal reveal-delay-2">
+        <div class="t-stars">★★★★★</div>
+        <p>Clean, elegant space and genuinely skilled staff. My facial left my skin glowing for days. Worth every rupee.</p>
+        <div class="t-person"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80" alt="Client Meera K."><div><h4>Meera K.</h4><span>Facial</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Instagram Showcase -->
+<section class="section insta">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Follow The Glow</span>
+      <h2>@luxebeautystudio</h2>
+      <div class="divider-gold" style="margin-bottom:14px;"></div>
+    </div>
+    <div class="insta-grid">
+      <div class="i-item reveal"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=400&q=80" alt="Salon interior instagram post"></div>
+      <div class="i-item reveal"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=400&q=80" alt="Stylist working instagram post"></div>
+      <div class="i-item reveal"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=400&q=80" alt="Makeup application instagram post"></div>
+      <div class="i-item reveal"><img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=400&q=80" alt="Facial treatment instagram post"></div>
+      <div class="i-item reveal"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=400&q=80" alt="Nail art instagram post"></div>
+      <div class="i-item reveal"><img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=400&q=80" alt="Beauty products instagram post"></div>
+    </div>
+    <div class="insta-cta reveal"><span class="insta-handle">✦ #LuxeBeautyStudio ✦</span></div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="section pricing" id="pricing">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Membership Packages</span>
+      <h2>Curated <em style="font-style:italic;color:var(--rose-deep);">Beauty Packages</em></h2>
+      <div class="divider-gold" style="margin-bottom:14px;"></div>
+      <p>Save more with our bundled beauty rituals, designed for regular self-care.</p>
+    </div>
+    <div class="price-grid">
+      <div class="p-card reveal">
+        <h3 class="p-name">Essential Glow</h3>
+        <p class="p-desc">Perfect for a quick refresh</p>
+        <div class="p-price">₹1,999<span>/session</span></div>
+        <ul class="p-list">
+          <li><i class="fa-solid fa-check"></i> Cleanup &amp; Facial</li>
+          <li><i class="fa-solid fa-check"></i> Basic Manicure</li>
+          <li><i class="fa-solid fa-check"></i> Eyebrow Shaping</li>
+          <li><i class="fa-solid fa-check"></i> 30 min duration</li>
+        </ul>
+        <a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20the%20Essential%20Glow%20package" target="_blank" class="p-btn">Choose Plan</a>
+      </div>
+      <div class="p-card featured reveal reveal-delay-1">
+        <span class="p-badge">Most Popular</span>
+        <h3 class="p-name">Luxe Signature</h3>
+        <p class="p-desc">Our most-loved full experience</p>
+        <div class="p-price">₹4,999<span>/session</span></div>
+        <ul class="p-list">
+          <li><i class="fa-solid fa-check"></i> Facial + Hair Spa</li>
+          <li><i class="fa-solid fa-check"></i> Manicure &amp; Pedicure</li>
+          <li><i class="fa-solid fa-check"></i> Hairstyling</li>
+          <li><i class="fa-solid fa-check"></i> 2.5 hr duration</li>
+        </ul>
+        <a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20the%20Luxe%20Signature%20package" target="_blank" class="p-btn">Choose Plan</a>
+      </div>
+      <div class="p-card reveal reveal-delay-2">
+        <h3 class="p-name">Bridal Radiance</h3>
+        <p class="p-desc">The complete bridal journey</p>
+        <div class="p-price">₹14,999<span>/package</span></div>
+        <ul class="p-list">
+          <li><i class="fa-solid fa-check"></i> Bridal Makeup &amp; Hair</li>
+          <li><i class="fa-solid fa-check"></i> Pre-bridal Facial x3</li>
+          <li><i class="fa-solid fa-check"></i> Nail Extensions</li>
+          <li><i class="fa-solid fa-check"></i> Full-day support</li>
+        </ul>
+        <a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20the%20Bridal%20Radiance%20package" target="_blank" class="p-btn">Choose Plan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Good to Know</span>
+      <h2>Frequently Asked <em style="font-style:italic;color:var(--rose-deep);">Questions</em></h2>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item reveal">
+        <div class="faq-q">Do I need to book an appointment in advance? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>Yes, we recommend booking at least 24 hours in advance via WhatsApp or phone to guarantee your preferred time slot, especially for bridal services.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <div class="faq-q">What products do you use? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>We use only premium, dermatologically-safe international brands across all our hair, skin and nail treatments.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <div class="faq-q">Do you offer bridal trial sessions? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>Absolutely — we offer a full bridal trial session so you can finalise your exact look before the big day.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-3">
+        <div class="faq-q">Is the studio hygienic and safe? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>Yes, we follow strict sanitisation protocols with sterilised tools and single-use consumables for every client.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Do you offer home services? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>Select services including bridal makeup can be availed at your home or venue — message us on WhatsApp for details.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="sec-head light reveal">
+      <span class="eyebrow">Visit Us</span>
+      <h2>Let's Plan Your <em style="font-style:italic;">Next Glow-Up</em></h2>
+      <div class="divider-gold" style="margin-bottom:14px;"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="c-info-card reveal">
+        <div class="c-row"><i class="fa-solid fa-location-dot"></i><div><h4>Address</h4><p>2nd Floor, Grandeur Plaza, MG Road, Surat, Gujarat 395007</p></div></div>
+        <div class="c-row"><i class="fa-solid fa-phone"></i><div><h4>Phone</h4><p>+91 99999 99999</p></div></div>
+        <div class="c-row"><i class="fa-solid fa-envelope"></i><div><h4>Email</h4><p>hello@luxebeautystudio.in</p></div></div>
+        <div class="c-row"><i class="fa-solid fa-clock"></i><div><h4>Working Hours</h4><p>Mon – Sun: 10:00 AM – 8:00 PM</p></div></div>
+        <a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Luxe%20Beauty%20Studio" target="_blank" class="c-whatsapp"><i class="fa-brands fa-whatsapp"></i> Chat With Us on WhatsApp</a>
+      </div>
+      <div class="map-wrap reveal reveal-delay-1">
+        <iframe src="https://www.google.com/maps?q=Surat%20Gujarat&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Luxe Beauty Studio location map"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <div class="foot-logo">Luxe <span>Beauty Studio</span></div>
+        <p>A premium beauty destination for bridal artistry, hairstyling and skin rituals — crafted for the modern woman who deserves nothing less than luxury.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://wa.me/919999999999" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Bridal Makeup</a></li>
+          <li><a href="#services">Hair Styling</a></li>
+          <li><a href="#services">Facials</a></li>
+          <li><a href="#services">Nail Art</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i>&nbsp; MG Road, Surat, Gujarat</li>
+          <li><i class="fa-solid fa-phone"></i>&nbsp; +91 99999 99999</li>
+          <li><i class="fa-solid fa-envelope"></i>&nbsp; hello@luxebeautystudio.in</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Luxe Beauty Studio. All rights reserved.</span>
+      <span>Crafted with <a href="#">✦ luxury &amp; care</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hide'), 600);
+});
+
+// Header scroll state
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Mobile nav
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  burger.classList.toggle('active');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => io.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
